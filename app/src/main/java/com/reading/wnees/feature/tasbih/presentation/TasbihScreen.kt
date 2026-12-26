@@ -1,5 +1,6 @@
 package com.reading.wnees.feature.tasbih.presentation
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -157,6 +158,11 @@ fun TasbihScreen(
             val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
             val scope = rememberCoroutineScope()
             val isDrawerOpen = drawerState.targetValue == DrawerValue.Open
+
+            BackHandler(enabled = drawerState.isOpen || isDrawerOpen) {
+                scope.launch { drawerState.close() }
+            }
+
             val contentScale by animateFloatAsState(
                 targetValue = if (isDrawerOpen) 0.95f else 1f,
                 animationSpec = spring(
