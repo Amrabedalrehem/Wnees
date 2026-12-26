@@ -20,6 +20,8 @@
     <string name="shape_beaded_handle">مقبض خرز</string>
     <string name="shape_wooden_beads">سبحة خشب</string>
     <string name="shape_digital_ring">خاتم رقمي</string>
+    <string name="shape_full_screen_tap">لمس حر</string>
+    <string name="full_screen_tap_hint">اضغط في أي مكان للتسبيح</string>
 
     <string name="color_default">الأصلي</string>
     <string name="color_emerald">زمردي</string>

@@ -195,4 +195,17 @@ class TasbihViewModelTest {
         assertTrue(viewModel.state.value.isLedOn)
         assertEquals(0, viewModel.state.value.count)
     }
+
+    @Test
+    fun `select full screen tap shape updates selectedShape and is listed in availableShapes`() = runTest {
+        val (viewModel, _) = createViewModel()
+        advanceUntilIdle()
+
+        assertTrue(TasbihShape.FULL_SCREEN_TAP in viewModel.state.value.availableShapes)
+
+        viewModel.onIntent(TasbihIntent.SelectShape(TasbihShape.FULL_SCREEN_TAP))
+        advanceUntilIdle()
+
+        assertEquals(TasbihShape.FULL_SCREEN_TAP, viewModel.state.value.selectedShape)
+    }
 }

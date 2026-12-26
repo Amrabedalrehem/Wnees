@@ -350,79 +350,90 @@ private fun ShapeSelectorGrid(
         val preferredOrder = listOf(
             TasbihShape.WOODEN_BEADS,
             TasbihShape.BEADED_HANDLE,
-            TasbihShape.DIGITAL_RING
+            TasbihShape.DIGITAL_RING,
+            TasbihShape.FULL_SCREEN_TAP
         )
         preferredOrder.filter { it in shapes } + shapes.filterNot { it in preferredOrder }
     }
-    Row(
+    Column(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        orderedShapes.forEach { shape ->
-            val isSelected = shape == selectedShape
-            val interactionSource = remember { MutableInteractionSource() }
-            val isPressed by interactionSource.collectIsPressedAsState()
-            val scale by animateFloatAsState(
-                targetValue = when {
-                    isPressed -> 0.94f
-                    isSelected -> 1.02f
-                    else -> 1f
-                },
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                    stiffness = Spring.StiffnessMedium
-                ),
-                label = "ShapeCardScale"
-            )
-            Surface(
-                onClick = { onSelectShape(shape) },
-                interactionSource = interactionSource,
-                modifier = Modifier
-                    .weight(1f)
-                    .graphicsLayer {
-                        scaleX = scale
-                        scaleY = scale
-                    },
-                shape = RoundedCornerShape(16.dp),
-                color = if (isSelected) {
-                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-                } else {
-                    MaterialTheme.colorScheme.surface
-                },
-                border = BorderStroke(
-                    width = if (isSelected) 1.8.dp else 1.dp,
-                    color = if (isSelected) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
-                    }
-                )
+        orderedShapes.chunked(2).forEach { rowShapes ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 6.dp, vertical = 12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    ShapePreviewIcon(
-                        shape = shape,
-                        isSelected = isSelected,
-                        modifier = Modifier.size(30.dp)
-                    )
-                    Text(
-                        text = stringResource(shape.labelRes()),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
+                rowShapes.forEach { shape ->
+                    val isSelected = shape == selectedShape
+                    val interactionSource = remember { MutableInteractionSource() }
+                    val isPressed by interactionSource.collectIsPressedAsState()
+                    val scale by animateFloatAsState(
+                        targetValue = when {
+                            isPressed -> 0.94f
+                            isSelected -> 1.02f
+                            else -> 1f
                         },
-                        textAlign = TextAlign.Center
+                        animationSpec = spring(
+                            dampingRatio = Spring.DampingRatioMediumBouncy,
+                            stiffness = Spring.StiffnessMedium
+                        ),
+                        label = "ShapeCardScale"
                     )
+                    Surface(
+                        onClick = { onSelectShape(shape) },
+                        interactionSource = interactionSource,
+                        modifier = Modifier
+                            .weight(1f)
+                            .graphicsLayer {
+                                scaleX = scale
+                                scaleY = scale
+                            },
+                        shape = RoundedCornerShape(16.dp),
+                        color = if (isSelected) {
+                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                        } else {
+                            MaterialTheme.colorScheme.surface
+                        },
+                        border = BorderStroke(
+                            width = if (isSelected) 1.8.dp else 1.dp,
+                            color = if (isSelected) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+                            }
+                        )
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 6.dp, vertical = 12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            ShapePreviewIcon(
+                                shape = shape,
+                                isSelected = isSelected,
+                                modifier = Modifier.size(30.dp)
+                            )
+                            Text(
+                                text = stringResource(shape.labelRes()),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                color = if (isSelected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                },
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                    }
+                }
+                if (rowShapes.size == 1) {
+                    Spacer(modifier = Modifier.weight(1f))
                 }
             }
         }
@@ -481,6 +492,25 @@ private fun ShapePreviewIcon(
                     color = primary,
                     radius = 3.2.dp.toPx(),
                     center = Offset(cx, size.height * 0.64f)
+                )
+            }
+            TasbihShape.FULL_SCREEN_TAP -> {
+                drawCircle(
+                    color = primary.copy(alpha = 0.35f),
+                    radius = size.minDimension * 0.42f,
+                    center = Offset(cx, cy),
+                    style = Stroke(width = 1.4.dp.toPx())
+                )
+                drawCircle(
+                    color = primary.copy(alpha = 0.65f),
+                    radius = size.minDimension * 0.26f,
+                    center = Offset(cx, cy),
+                    style = Stroke(width = 1.6.dp.toPx())
+                )
+                drawCircle(
+                    color = accent,
+                    radius = 3.2.dp.toPx(),
+                    center = Offset(cx, cy)
                 )
             }
         }

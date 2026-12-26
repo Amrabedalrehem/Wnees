@@ -11,6 +11,7 @@ fun TasbihShape.labelRes(): Int = when (this) {
     TasbihShape.BEADED_HANDLE -> R.string.shape_beaded_handle
     TasbihShape.WOODEN_BEADS -> R.string.shape_wooden_beads
     TasbihShape.DIGITAL_RING -> R.string.shape_digital_ring
+    TasbihShape.FULL_SCREEN_TAP -> R.string.shape_full_screen_tap
 }
 
 @StringRes

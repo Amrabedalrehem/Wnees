@@ -74,6 +74,7 @@ import com.reading.wnees.R
 import com.reading.wnees.feature.tasbih.domain.model.TasbihShape
 import com.reading.wnees.feature.tasbih.presentation.components.BeadedHandleTasbih
 import com.reading.wnees.feature.tasbih.presentation.components.DigitalRingTasbih
+import com.reading.wnees.feature.tasbih.presentation.components.FullScreenTapTasbih
 import com.reading.wnees.feature.tasbih.presentation.components.TasbihDrawerContent
 import com.reading.wnees.feature.tasbih.presentation.components.WoodenBeadsTasbih
 import com.reading.wnees.ui.theme.WneesTheme
@@ -197,26 +198,33 @@ fun TasbihScreen(
                         }
                     }
                 ) { innerPadding ->
+                    val isFullScreenTap = state.selectedShape == TasbihShape.FULL_SCREEN_TAP
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding)
-                            .padding(16.dp)
+                            .then(if (isFullScreenTap) Modifier else Modifier.padding(16.dp))
                     ) {
+                        TasbihStage(
+                            state = state,
+                            onIntent = onIntent,
+                            modifier = if (isFullScreenTap) {
+                                Modifier.fillMaxSize()
+                            } else {
+                                Modifier
+                                    .align(Alignment.Center)
+                                    .fillMaxWidth()
+                                    .widthIn(max = 460.dp)
+                            }
+                        )
+
                         DrawerMenuButton(
                             isDrawerOpen = isDrawerOpen,
                             onClick = { scope.launch { drawerState.open() } },
                             contentDescriptionText = stringResource(R.string.open_settings_drawer_cd),
-                            modifier = Modifier.align(Alignment.TopStart)
-                        )
-
-                        TasbihStage(
-                            state = state,
-                            onIntent = onIntent,
                             modifier = Modifier
-                                .align(Alignment.Center)
-                                .fillMaxWidth()
-                                .widthIn(max = 460.dp)
+                                .align(Alignment.TopStart)
+                                .then(if (isFullScreenTap) Modifier.padding(16.dp) else Modifier)
                         )
                     }
                 }
@@ -579,6 +587,18 @@ private fun TasbihStage(
                 contentDescriptionText = canvasCd,
                 onIncrement = { onIntent(TasbihIntent.Increment) },
                 onReset = { onIntent(TasbihIntent.Reset) },
+                modifier = modifier
+            )
+        }
+
+        TasbihShape.FULL_SCREEN_TAP -> {
+            FullScreenTapTasbih(
+                count = state.count,
+                tasbihColor = state.selectedColor,
+                customColorArgb = state.customColorArgb,
+                backgroundColorArgb = state.backgroundColorArgb,
+                contentDescriptionText = canvasCd,
+                onIncrement = { onIntent(TasbihIntent.Increment) },
                 modifier = modifier
             )
         }
