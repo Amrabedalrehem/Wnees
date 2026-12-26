@@ -1,3 +1,66 @@
 <resources>
     <string name="app_name">Wnees</string>
+    <string name="splash_subtitle">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</string>
+    <string name="splash_surah_ref">Surah Ar-Ra\'d · 13:28</string>
+
+    <string name="tasbih_canvas_cd">السبحة</string>
+    <string name="open_settings_drawer_cd">فتح إعدادات السبحة</string>
+    <string name="drawer_title">تخصيص السبحة</string>
+    <string name="shape_section_title">الشكل</string>
+    <string name="color_section_title">لون السبحة</string>
+    <string name="background_section_title">لون الخلفية</string>
+    <string name="sound_section_title">الصوت</string>
+    <string name="bg_default">الافتراضي</string>
+    <string name="bg_warm_cream">كريمي</string>
+    <string name="bg_sage">أخضر هادئ</string>
+    <string name="bg_forest_dark">داكن</string>
+    <string name="bg_night">ليلي</string>
+    <string name="reset_counter">صفّر العداد</string>
+
+    <string name="shape_beaded_handle">مقبض خرز</string>
+    <string name="shape_wooden_beads">سبحة خشب</string>
+    <string name="shape_digital_ring">خاتم رقمي</string>
+
+    <string name="color_default">الأصلي</string>
+    <string name="color_emerald">زمردي</string>
+    <string name="color_navy">كحلي</string>
+    <string name="color_gold">ذهبي</string>
+    <string name="color_burgundy">عنابي</string>
+    <string name="color_plum">بنفسجي</string>
+    <string name="color_onyx">أسود</string>
+    <string name="color_custom">مخصص</string>
+
+    <string name="custom_color_dialog_title">اختر لوناً مخصصاً</string>
+    <string name="color_hue_label">درجة اللون</string>
+    <string name="color_saturation_label">التشبع</string>
+    <string name="color_brightness_label">الإضاءة</string>
+    <string name="apply">تطبيق</string>
+    <string name="cancel">إلغاء</string>
+
+    <string name="sound_silent">صامت</string>
+    <string name="sound_wood_bead">خرز خشبي</string>
+    <string name="sound_digital_click">نقرة رقمية</string>
+    <string name="sound_soft_tick">تكة خفيفة</string>
+    <string name="sound_crystal_tone">رنين ناعم</string>
+
+    <string name="milestone_reached">أتممت %1$d تسبيحة</string>
+
+    <string name="reminder_section_title">التنبيه والتذكير</string>
+    <string name="reminder_date_label">تاريخ التنبيه</string>
+    <string name="reminder_date_today">اليوم</string>
+    <string name="reminder_time_label">وقت التنبيه</string>
+    <string name="reminder_pick_time_title">اختر وقت التنبيه</string>
+    <string name="reminder_repeat_label">التكرار</string>
+    <string name="reminder_repeat_once">مرة واحدة</string>
+    <string name="reminder_repeat_daily">يومي</string>
+    <string name="reminder_message_label">نص التنبيه</string>
+    <string name="reminder_message_hint">حان وقت التسبيح</string>
+    <string name="reminder_save">حفظ</string>
+    <string name="reminder_channel_name">تذكير التسبيح</string>
+    <string name="reminder_notification_title">تذكير التسبيح</string>
+    <string name="reminder_default_message">حان وقت التسبيح وذكر الله</string>
+    <string name="reminder_saved_msg">تم ضبط التنبيه بنجاح</string>
+    <string name="reminder_time_in_past">لا يمكن ضبط تنبيه لمرة واحدة في وقت قد مضى، اختر وقتاً قادماً</string>
+    <string name="reminder_time_in_past_short">هذا الوقت قد مضى، اختر وقتاً قادماً</string>
+    <string name="reminder_permission_required">يرجى السماح بالإشعارات لتفعيل التنبيه</string>
 </resources>
