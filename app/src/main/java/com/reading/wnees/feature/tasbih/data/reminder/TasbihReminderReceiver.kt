@@ -1,6 +1,7 @@
 package com.reading.wnees.feature.tasbih.data.reminder
 
 import android.Manifest
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -107,7 +108,10 @@ class TasbihReminderReceiver : BroadcastReceiver() {
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle(context.getString(R.string.reminder_notification_title))
             .setContentText(bodyText)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setDefaults(NotificationCompat.DEFAULT_ALL)
             .setAutoCancel(true)
             .setContentIntent(contentIntent)
             .build()
@@ -122,13 +126,16 @@ class TasbihReminderReceiver : BroadcastReceiver() {
                 CHANNEL_ID,
                 context.getString(R.string.reminder_channel_name),
                 NotificationManager.IMPORTANCE_HIGH
-            )
+            ).apply {
+                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+                enableVibration(true)
+            }
             manager.createNotificationChannel(channel)
         }
     }
 
     private companion object {
-        const val CHANNEL_ID = "tasbih_reminder_channel"
+        const val CHANNEL_ID = "tasbih_reminder_channel_v2"
         const val NOTIFICATION_ID = 2001
     }
 }

@@ -5,6 +5,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import com.reading.wnees.MainActivity
 import com.reading.wnees.feature.tasbih.domain.model.ReminderRepeatMode
 import com.reading.wnees.feature.tasbih.domain.reminder.TasbihReminderScheduler
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -43,7 +44,12 @@ class AlarmTasbihReminderScheduler @Inject constructor(
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
             alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
         } else {
-            alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
+            // setAlarmClock wakes the device reliably from Doze and survives aggressive OEM task killers.
+            val showIntent = createShowActivityPendingIntent()
+            alarmManager.setAlarmClock(
+                AlarmManager.AlarmClockInfo(triggerAtMillis, showIntent),
+                pendingIntent
+            )
         }
     }
 
@@ -58,6 +64,18 @@ class AlarmTasbihReminderScheduler @Inject constructor(
         ) ?: return
         alarmManager.cancel(pendingIntent)
         pendingIntent.cancel()
+    }
+
+    private fun createShowActivityPendingIntent(): PendingIntent {
+        val intent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        return PendingIntent.getActivity(
+            context,
+            SHOW_REQUEST_CODE,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
     }
 
     private fun createPendingIntent(
@@ -114,5 +132,6 @@ class AlarmTasbihReminderScheduler @Inject constructor(
         const val EXTRA_MESSAGE = "extra_reminder_message"
         const val EXTRA_REPEAT_MODE = "extra_reminder_repeat_mode"
         private const val REQUEST_CODE = 1001
+        private const val SHOW_REQUEST_CODE = 1002
     }
 }
