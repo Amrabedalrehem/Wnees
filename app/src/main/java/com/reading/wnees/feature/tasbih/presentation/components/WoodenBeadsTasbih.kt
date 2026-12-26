@@ -27,11 +27,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asAndroidPath
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.input.pointer.pointerInput
@@ -45,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.reading.wnees.feature.tasbih.domain.model.TasbihColor
 import kotlinx.coroutines.launch
+import kotlin.math.atan2
 
 private const val VIEW_WIDTH = 300f
 private const val VIEW_HEIGHT = 460f
@@ -64,6 +62,7 @@ fun WoodenBeadsTasbih(
     val cordPath = remember { buildCordPath() }
     val pathMeasure = remember(cordPath) { PathMeasure(cordPath.asAndroidPath(), false) }
     val posBuffer = remember { FloatArray(2) }
+    val tanBuffer = remember { FloatArray(2) }
     val order = remember { mutableStateListOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9) }
 
     val activeProgress = remember { Animatable(0f) }
@@ -185,12 +184,17 @@ fun WoodenBeadsTasbih(
                         val endDist = beadDistanceAt(i + 1)
                         val dist = (startDist + t * (endDist - startDist))
                             .coerceIn(0f, pathMeasure.length)
-                        pathMeasure.getPosTan(dist, posBuffer, null)
+                        pathMeasure.getPosTan(dist, posBuffer, tanBuffer)
+                        val cordAngle = Math.toDegrees(
+                            atan2(tanBuffer[1].toDouble(), tanBuffer[0].toDouble())
+                        ).toFloat()
 
-                        drawWoodenBead(
+                        drawTasbihBead(
                             center = Offset(posBuffer[0], posBuffer[1]),
+                            radius = BEAD_RADIUS,
                             seed = k,
-                            palette = palette
+                            palette = palette,
+                            cordAngleDegrees = cordAngle
                         )
                     }
                 }
@@ -225,41 +229,3 @@ private fun buildCordPath(): Path = Path().apply {
 
 private fun beadDistanceAt(index: Int): Float =
     40f + index * 63f + (if (index > 3) 60f else 0f)
-
-private fun DrawScope.drawWoodenBead(
-    center: Offset,
-    seed: Int,
-    palette: TasbihColorPalette
-) {
-    val isLight = seed % 2 == 0
-    val highlight = if (isLight) palette.beadHighlight else palette.bodyMid
-    val shadow = if (isLight) palette.beadShadow else palette.bodyDark
-    val focalCenter = Offset(center.x - BEAD_RADIUS * 0.3f, center.y - BEAD_RADIUS * 0.4f)
-
-    drawCircle(
-        brush = Brush.radialGradient(
-            colors = listOf(highlight, shadow),
-            center = focalCenter,
-            radius = BEAD_RADIUS * 1.45f
-        ),
-        radius = BEAD_RADIUS,
-        center = center
-    )
-
-    val grainColor = Color(0xFF1A0A03).copy(alpha = 0.35f)
-    val grainPath = Path().apply {
-        val c1 = ((seed % 3) * 6 - 8).toFloat()
-        val c2 = (14 - (seed % 4) * 4).toFloat()
-        moveTo(center.x - 22f, center.y - 12f)
-        quadraticTo(center.x, center.y + c1, center.x + 24f, center.y - 8f)
-        moveTo(center.x - 26f, center.y + 6f)
-        quadraticTo(center.x - 4f, center.y + c2, center.x + 22f, center.y + 12f)
-        moveTo(center.x - 15f, center.y + 20f)
-        quadraticTo(center.x + 2f, center.y + 14f, center.x + 16f, center.y + 22f)
-    }
-    drawPath(
-        path = grainPath,
-        color = grainColor,
-        style = Stroke(width = 2f)
-    )
-}

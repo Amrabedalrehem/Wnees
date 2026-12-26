@@ -226,6 +226,7 @@ fun BeadedHandleTasbih(
                     )
                     drawBeadSlot(
                         progress = progressAnim.value,
+                        count = count,
                         palette = palette
                     )
                     drawTassel(accentColor = palette.accent)
@@ -323,7 +324,7 @@ private fun DrawScope.drawBezelButton(center: Offset, radius: Float, scale: Floa
     drawCircle(color = fill, radius = radius * scale, center = center)
 }
 
-private fun DrawScope.drawBeadSlot(progress: Float, palette: TasbihColorPalette) {
+private fun DrawScope.drawBeadSlot(progress: Float, count: Int, palette: TasbihColorPalette) {
     drawRoundRect(
         color = palette.slotBg,
         topLeft = Offset(120f, 168f),
@@ -343,18 +344,15 @@ private fun DrawScope.drawBeadSlot(progress: Float, palette: TasbihColorPalette)
     val yOffset = progress * BEAD_STEP
     clipPath(clipRect) {
         val baseYs = listOf(140f, 200f, 260f, 320f)
-        for (baseY in baseYs) {
+        baseYs.forEachIndexed { index, baseY ->
             val center = Offset(150f, baseY + yOffset)
-            val radius = 23f
-            val focalCenter = Offset(center.x - radius * 0.3f, center.y - radius * 0.4f)
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(palette.beadHighlight, palette.beadShadow),
-                    center = focalCenter,
-                    radius = radius * 1.45f
-                ),
-                radius = radius,
-                center = center
+            val seed = ((index - count) % 10 + 10) % 10
+            drawTasbihBead(
+                center = center,
+                radius = 23f,
+                seed = seed,
+                palette = palette,
+                cordAngleDegrees = 90f
             )
         }
     }
