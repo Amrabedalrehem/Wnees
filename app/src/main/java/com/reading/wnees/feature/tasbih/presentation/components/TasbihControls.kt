@@ -1,6 +1,7 @@
 package com.reading.wnees.feature.tasbih.presentation.components
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -41,6 +42,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.OutlinedButton
@@ -73,6 +75,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -97,6 +100,8 @@ import java.util.TimeZone
 import kotlin.math.cos
 import kotlin.math.sin
 
+private const val PRIVACY_POLICY_URL = "https://sites.google.com/view/wnees-privacy/home"
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TasbihDrawerContent(
@@ -105,6 +110,7 @@ fun TasbihDrawerContent(
     onCloseDrawer: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
+    val uriHandler = LocalUriHandler.current
     var showShapeColorPicker by remember { mutableStateOf(false) }
     var showBackgroundColorPicker by remember { mutableStateOf(false) }
 
@@ -263,6 +269,26 @@ fun TasbihDrawerContent(
                 Text(
                     text = stringResource(R.string.reset_counter),
                     fontWeight = FontWeight.Medium
+                )
+            }
+
+            HorizontalDivider(
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+            )
+
+            TextButton(
+                onClick = {
+                    try {
+                        uriHandler.openUri(PRIVACY_POLICY_URL)
+                    } catch (_: ActivityNotFoundException) {
+                        // Device has no browser available to handle the privacy policy URL
+                    }
+                },
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            ) {
+                Text(
+                    text = stringResource(R.string.privacy_policy),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }

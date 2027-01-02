@@ -65,4 +65,5 @@
     <string name="reminder_time_in_past">لا يمكن ضبط تنبيه لمرة واحدة في وقت قد مضى، اختر وقتاً قادماً</string>
     <string name="reminder_time_in_past_short">هذا الوقت قد مضى، اختر وقتاً قادماً</string>
     <string name="reminder_permission_required">يرجى السماح بالإشعارات لتفعيل التنبيه</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
 </resources>
