@@ -1,4 +1,4 @@
-package com.reading.wnees.feature.tasbih.data.di
+package com.reading.wnees.feature.tasbih.di
 
 import com.reading.wnees.feature.tasbih.data.feedback.AndroidTasbihFeedbackPlayer
 import com.reading.wnees.feature.tasbih.data.reminder.AlarmTasbihReminderScheduler
